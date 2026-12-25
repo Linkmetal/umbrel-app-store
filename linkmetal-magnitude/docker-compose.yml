@@ -1,0 +1,19 @@
+version: "3.7"
+
+services:
+  app_proxy:
+    environment:
+      APP_HOST: linkmetal-magnitude_server_1
+      APP_PORT: 10100
+      # Magnitude asks for its own key on both the web app and the API.
+      # umbrelOS sign-in on top would block API clients.
+      PROXY_AUTH_ADD: "false"
+
+  server:
+    image: magnitudedev/magnitude:0.3.52@sha256:cb74e0cb6b4aa93e5ee9738f05fa26077965d60da49117fd6953274b9067d1a5
+    restart: on-failure
+    environment:
+      MAGNITUDE_NETWORK_KEY: ${APP_PASSWORD}
+      MAGNITUDE_ALLOWED_HOSTS: ${DEVICE_DOMAIN_NAME}
+    volumes:
+      - ${APP_DATA_DIR}/data:/data

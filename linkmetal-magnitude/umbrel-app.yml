@@ -1,0 +1,36 @@
+manifestVersion: 1
+id: linkmetal-magnitude
+name: Magnitude
+tagline: Run open AI models on your own hardware
+icon: https://raw.githubusercontent.com/magnitudedev/magnitude/e8f145375ce0710816c3704522e39b6f17aff7d0/assets/brand/application-icon.png
+category: ai
+version: "0.3.52"
+port: 10100
+description: >-
+  Magnitude is an open source inference engine that spreads AI models across your GPU, RAM and SSD,
+  so you can run models larger than your GPU's memory. It also works with only a CPU.
+
+
+  Sign in with the password shown by umbrelOS. The same password is the API key for other apps:
+
+  - OpenAI-compatible API: http://umbrel.local:10100/inference/v1
+
+  - Anthropic-compatible API: http://umbrel.local:10100/inference/anthropic
+
+
+  Models are large. Check your free disk space before you download one.
+developer: Magnitude
+website: https://magnitude.dev
+repo: https://github.com/magnitudedev/magnitude
+support: https://github.com/magnitudedev/magnitude/issues
+gallery: []
+dependencies: []
+permissions:
+  - GPU
+storage:
+  dataRoot: data
+backupIgnore:
+  - data/.magnitude/models
+path: ""
+defaultUsername: ""
+deterministicPassword: true
