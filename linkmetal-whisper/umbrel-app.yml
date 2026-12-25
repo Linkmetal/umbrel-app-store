@@ -1,0 +1,27 @@
+manifestVersion: 1
+id: linkmetal-whisper
+name: Whisper
+tagline: Local speech-to-text for Home Assistant
+category: ai
+version: "3.13.0"
+# Not 10300 on purpose: umbrelOS puts an HTTP proxy in front of a published port
+# that matches this one, which would break the Wyoming protocol. Nothing listens here.
+port: 10301
+description: >-
+  Turns speech into text on your Umbrel, with no cloud service, using the Wyoming protocol.
+
+
+  This app has no web interface. In Home Assistant, add the "Wyoming Protocol"
+  integration with host 127.0.0.1 and port 10300.
+
+
+  The first start takes a few minutes while the speech model downloads.
+developer: Rhasspy
+website: https://github.com/rhasspy/wyoming-faster-whisper
+repo: https://github.com/rhasspy/wyoming-faster-whisper
+support: https://github.com/rhasspy/wyoming-faster-whisper/issues
+gallery: []
+dependencies: []
+path: ""
+defaultUsername: ""
+defaultPassword: ""
