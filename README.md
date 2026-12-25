@@ -55,3 +55,12 @@ sudo docker exec linkmetal-transmission_server_1 curl -s https://ipinfo.io/ip
 - Finished downloads go to the same **Downloads** folder as the official app.
 - To use another country, change `SERVER_COUNTRIES` in the app's settings.
 - If Transmission stays offline after the VPN restarts, restart the app.
+
+### Kokoro Bridge
+
+Makes the official Kokoro app usable from Home Assistant, which runs on the host network and cannot reach it otherwise.
+
+1. Install **Kokoro** from the official store, then **Kokoro Bridge**.
+2. In a text-to-speech integration that supports OpenAI-compatible servers, such as [OpenAI TTS](https://github.com/sfortis/openai_tts), use the endpoint `http://127.0.0.1:8880/v1/audio/speech` with no API key.
+
+- There is no web interface, and the port is only reachable from the Umbrel itself.

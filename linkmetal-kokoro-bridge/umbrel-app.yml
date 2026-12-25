@@ -1,0 +1,29 @@
+manifestVersion: 1
+id: linkmetal-kokoro-bridge
+name: Kokoro Bridge
+tagline: Lets Home Assistant use Kokoro
+category: ai
+version: "1.0.0"
+# Not 8880 on purpose: umbrelOS puts an HTTP proxy in front of a published port
+# that matches this one. Nothing listens here.
+port: 18880
+description: >-
+  Makes the speech API of the Kokoro app reachable at http://127.0.0.1:8880 on your Umbrel,
+  so apps that use the host network, such as Home Assistant, can use it.
+
+
+  In a text-to-speech integration that supports OpenAI-compatible servers, enter
+  http://127.0.0.1:8880/v1/audio/speech as the endpoint. No API key is needed.
+
+
+  This app has no web interface.
+developer: Linkmetal
+website: https://github.com/Linkmetal/umbrel-app-store
+repo: https://github.com/Linkmetal/umbrel-app-store
+support: https://github.com/Linkmetal/umbrel-app-store/issues
+gallery: []
+dependencies:
+  - kokoro
+path: ""
+defaultUsername: ""
+defaultPassword: ""
