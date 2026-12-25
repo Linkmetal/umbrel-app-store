@@ -1,0 +1,67 @@
+version: "3.7"
+
+services:
+  app_proxy:
+    environment:
+      APP_HOST: linkmetal-transmission_vpn_1
+      APP_PORT: 9091
+
+  # Owns the network that the other services use. Its firewall drops everything
+  # that does not go through the VPN.
+  vpn:
+    image: qmcgaw/gluetun:v3.41.3@sha256:fa19cc76b2af13d57a8d3dc3066f2ada061b1c761b8aecf989b3877c0486e027
+    restart: on-failure
+    cap_add:
+      - NET_ADMIN
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    networks:
+      default:
+        aliases:
+          # Radarr, Sonarr and similar apps look for Transmission under this name.
+          - transmission_server_1
+    environment:
+      VPN_SERVICE_PROVIDER: protonvpn
+      VPN_TYPE: wireguard
+      # Placeholder, not a real key. It lets the app install before the user sets
+      # their own; until then the VPN cannot connect and all traffic is blocked.
+      WIREGUARD_PRIVATE_KEY: "cGxhY2Vob2xkZXIta2V5LXNldC15b3VyLW93bi1vbmU="
+      SERVER_COUNTRIES: Switzerland
+      VPN_PORT_FORWARDING: "on"
+      VPN_PORT_FORWARDING_STATUS_FILE: /shared/port
+    volumes:
+      - ${APP_DATA_DIR}/data/vpn:/shared
+
+  server:
+    image: linuxserver/transmission:4.1.5@sha256:5965c4fa29bdc5f2da0be179e12724c80c4afce1a839fcec265d534bd414c180
+    restart: on-failure
+    network_mode: "service:vpn"
+    depends_on:
+      - vpn
+    # tun0 only exists after the firewall is on, so nothing can leave before it.
+    entrypoint: ["/bin/sh", "-c", "until grep -q tun0 /proc/net/dev; do sleep 2; done; exec /init"]
+    environment:
+      PUID: 1000
+      PGID: 1000
+    volumes:
+      - ${APP_DATA_DIR}/data/config:/config
+      - ${UMBREL_ROOT}/data/storage/downloads:/downloads
+
+  # Proton assigns a random port on each connection. Keep Transmission on it.
+  port-sync:
+    image: linuxserver/transmission:4.1.5@sha256:5965c4fa29bdc5f2da0be179e12724c80c4afce1a839fcec265d534bd414c180
+    restart: on-failure
+    init: true
+    network_mode: "service:vpn"
+    depends_on:
+      - vpn
+    entrypoint:
+      - /bin/sh
+      - -c
+      - |
+        while sleep 30; do
+          port=$$(cat /shared/port 2>/dev/null)
+          [ -n "$$port" ] && transmission-remote 127.0.0.1:9091 --port "$$port" >/dev/null
+        done
+    volumes:
+      - ${APP_DATA_DIR}/data/vpn:/shared:ro

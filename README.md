@@ -36,3 +36,22 @@ Run open AI models on your own hardware with [Magnitude](https://github.com/magn
 
 - umbrelOS passes a supported GPU to the app automatically. Without one, it runs on the CPU.
 - Downloaded models are not included in umbrelOS backups.
+
+### Transmission VPN
+
+[Transmission](https://transmissionbt.com) with all its traffic sent through Proton VPN, using [Gluetun](https://github.com/qdm12/gluetun). If the VPN disconnects, downloads stop. You need a paid Proton VPN plan.
+
+1. In your [Proton account](https://account.proton.me/u/0/vpn/WireGuard), turn on **NAT-PMP (Port Forwarding)** and create a WireGuard configuration. Copy only the `PrivateKey` value.
+2. Install **Transmission VPN**. In its settings, paste the key in `WIREGUARD_PRIVATE_KEY` and save. Until then, all traffic is blocked.
+3. If you use Radarr or Sonarr, select **Transmission VPN** in their settings in place of Transmission.
+4. Uninstall the official Transmission app. Do not keep both: they answer to the same name, so downloads could go to the one without the VPN.
+
+To check which IP address Transmission uses, run this on your Umbrel. It must not be your home IP address:
+
+```sh
+sudo docker exec linkmetal-transmission_server_1 curl -s https://ipinfo.io/ip
+```
+
+- Finished downloads go to the same **Downloads** folder as the official app.
+- To use another country, change `SERVER_COUNTRIES` in the app's settings.
+- If Transmission stays offline after the VPN restarts, restart the app.

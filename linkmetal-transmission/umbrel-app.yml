@@ -1,0 +1,53 @@
+manifestVersion: 1
+id: linkmetal-transmission
+name: Transmission VPN
+tagline: BitTorrent client that only connects through Proton VPN
+icon: https://getumbrel.github.io/umbrel-apps-gallery/transmission/icon.svg
+category: networking
+version: "4.1.5"
+port: 9092
+implements:
+  - transmission
+description: >-
+  Transmission with all its traffic sent through your Proton VPN account, so other peers see the VPN's IP address and not yours.
+  If the VPN disconnects, downloads stop until it is back.
+
+
+  You need a paid Proton VPN plan. Before using the app:
+
+
+  1. In your Proton account, open Downloads, then WireGuard configuration. Turn on "NAT-PMP (Port Forwarding)" and create a configuration.
+
+  2. Copy only the PrivateKey value.
+
+  3. In this app's settings in umbrelOS, paste it in WIREGUARD_PRIVATE_KEY and save.
+
+
+  Until you set the key, all traffic is blocked and Transmission cannot download anything.
+
+
+  Radarr and Sonarr can use this app instead of the official Transmission. Select it in their settings, then uninstall the official app.
+  Do not keep both installed: they answer to the same name, so downloads could go to the one without the VPN.
+developer: Transmission
+website: https://transmissionbt.com
+repo: https://github.com/transmission/transmission
+support: https://github.com/Linkmetal/umbrel-app-store/issues
+gallery: []
+dependencies: []
+permissions:
+  - STORAGE_DOWNLOADS
+storage:
+  dataRoot: data
+environment:
+  - name: WIREGUARD_PRIVATE_KEY
+    services:
+      - vpn
+    note: The PrivateKey value from your Proton VPN WireGuard configuration. Keep it secret.
+  - name: SERVER_COUNTRIES
+    services:
+      - vpn
+    default: Switzerland
+    note: Country of the VPN server, in English. Separate several with commas.
+path: "/transmission/web/"
+defaultUsername: ""
+defaultPassword: ""
