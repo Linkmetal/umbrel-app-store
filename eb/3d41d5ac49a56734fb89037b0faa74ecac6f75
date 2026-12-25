@@ -1,0 +1,23 @@
+README.md
+  s_548094385f6379::t_baabf5b34ace10 26-38
+linkmetal-magnitude/docker-compose.yml
+  s_548094385f6379::t_c3c21276bbae46 1-19
+linkmetal-magnitude/umbrel-app.yml
+  s_548094385f6379::t_08f2e3a6d22ba9 1-36
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "eb3d41d5ac49a56734fb89037b0faa74ecac6f75",
+  "prompts": {},
+  "sessions": {
+    "s_548094385f6379": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "09288859-ecac-4097-9365-77305c7a131c",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Linkmetal <9454617+Linkmetal@users.noreply.github.com>"
+    }
+  }
+}
