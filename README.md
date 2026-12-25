@@ -22,4 +22,4 @@ Local speech-to-text for Home Assistant, using [wyoming-faster-whisper](https://
 
 - There is no web interface, so opening the app from the dashboard shows nothing.
 - Wyoming has no authentication, so the port is only reachable from the Umbrel itself. This works with the Home Assistant app from the official store on the same Umbrel.
-- It uses the `small-int8` model on the CPU. To change it, edit `command` in `linkmetal-whisper/docker-compose.yml`.
+- The speech model is [chosen automatically](https://github.com/rhasspy/wyoming-faster-whisper#which-backend-auto-picks) for the language of each request. It downloads on the first command in that language, so that one may fail or be slow.

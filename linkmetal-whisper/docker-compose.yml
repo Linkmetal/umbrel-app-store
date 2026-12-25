@@ -3,7 +3,6 @@ version: "3.7"
 services:
   server:
     image: rhasspy/wyoming-whisper:3.13.0@sha256:7f7a34703ccf5ba6bb9343be6c9194caa9422ef2be0cdadb2ea577f092b3dfdd
-    command: --model small-int8 --beam-size 1
     restart: on-failure
     ports:
       # Wyoming has no authentication, so only this machine can reach it.

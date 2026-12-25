@@ -3,7 +3,7 @@ id: linkmetal-whisper
 name: Whisper
 tagline: Local speech-to-text for Home Assistant
 category: ai
-version: "3.13.0"
+version: "3.13.0-1"
 # Not 10300 on purpose: umbrelOS puts an HTTP proxy in front of a published port
 # that matches this one, which would break the Wyoming protocol. Nothing listens here.
 port: 10301
@@ -21,6 +21,9 @@ website: https://github.com/rhasspy/wyoming-faster-whisper
 repo: https://github.com/rhasspy/wyoming-faster-whisper
 support: https://github.com/rhasspy/wyoming-faster-whisper/issues
 gallery: []
+releaseNotes: >-
+  Picks the best speech model for each language instead of always using Whisper small.
+  The first command after updating may fail or be slow while the new model downloads.
 dependencies: []
 path: ""
 defaultUsername: ""
